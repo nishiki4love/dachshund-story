@@ -1,0 +1,1187 @@
+/* ==========================================================================
+   追獾者 · 4K 多层 2.5D 视差长卷与八色腊肠狗博物典藏展样式表
+   视觉基调：欧洲博物学典藏与 35mm 纪实胶片摄影（松绿、胡桃木、猎装铜金、暖象牙）
+   ========================================================================== */
+
+:root {
+  /* 色板变量（严格避免纯 #000000 与 #ffffff） */
+  --bg-deep: #111613;
+  --surface-museum: #18211d;
+  --surface-elevated: #202c27;
+  --surface-subtle: #283630;
+  --ink-light: #f4efe6;
+  --ink-light-muted: #d5cec0;
+  --ink-dark: #161d19;
+  --ink-dark-muted: #2d3832;
+  --accent-brass: #cf9658;
+  --accent-brass-hover: #dfaa6f;
+  --accent-forest: #243e33;
+  --border-subtle: rgba(244, 239, 230, 0.16);
+  --border-strong: rgba(244, 239, 230, 0.34);
+
+  /* 双字体系统：衬线承载历史叙事标题，无衬线承载清晰正文与控件 */
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+
+  /* 正文严格三档字号规范（封面巨型主标题与角落字标豁免） */
+  --text-heading: clamp(1.65rem, min(2.9vw, 4.4dvh), 2.75rem);
+  --text-body: clamp(0.95rem, min(1.12vw, 1.95dvh), 1.08rem);
+  --text-sm: 0.875rem;
+
+  /* 统一缓动函数 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-deep);
+  color: var(--ink-light);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-deep);
+  overflow-x: clip;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+/* 视觉隐藏但对屏幕阅读器与键盘可达（遵循 modern-web-guidance accessibility 规范） */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* 专用于分段单选框的永久视觉隐藏，聚焦指示由紧邻 label 的 :focus-visible outline 承载 */
+.lang-switch input[type="radio"] {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   分段语言切换器（原生 fieldset + radio + 显式 label，无额外按钮堆叠）
+   ========================================================================== */
+.lang-switch {
+  margin: 0;
+  padding: 2px;
+  border: 1px solid rgba(244, 239, 230, 0.34);
+  border-radius: 2px;
+  background-color: #18221d;
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+}
+
+.lang-switch-floating {
+  position: fixed;
+  top: clamp(1.1rem, 2.2dvh, 1.75rem);
+  right: clamp(1.25rem, 3.2vw, 3rem);
+  z-index: 260;
+}
+
+.lang-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.85rem;
+  min-block-size: 2.25rem;
+  padding: 0.34rem 0.62rem;
+  border-radius: 1px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink-light);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.lang-option:hover {
+  background-color: #25342d;
+}
+
+.lang-switch input:checked + .lang-option {
+  background-color: var(--accent-brass);
+  color: #141a16;
+  font-weight: 600;
+}
+
+.lang-switch input:focus-visible + .lang-option {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   首屏加载遮罩（?screenshot=1 模式下立即 display:none）
+   ========================================================================== */
+.stage-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  background-color: var(--bg-deep);
+  transition: opacity 420ms var(--ease-out), visibility 420ms var(--ease-out);
+}
+
+.stage-loader.is-ready {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+body.screenshot-mode .stage-loader {
+  display: none !important;
+}
+
+body.screenshot-mode .corner-header,
+body.screenshot-mode .lang-option {
+  transition: none !important;
+}
+
+.loader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.loader-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--ink-light);
+}
+
+.loader-bar {
+  width: 11rem;
+  height: 2px;
+  background: rgba(244, 239, 230, 0.18);
+  overflow: hidden;
+}
+
+.loader-fill {
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: var(--accent-brass);
+  transform-origin: left center;
+  transition: width 260ms var(--ease-out);
+}
+
+/* ==========================================================================
+   极简角落顶栏（p=0 完全隐藏，滚动后仅浮现左右角落锚点，无横幅背景条）
+   ========================================================================== */
+.corner-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(1.1rem, 2.2dvh, 1.75rem) clamp(1.25rem, 3.2vw, 3rem);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out), visibility 280ms var(--ease-out);
+}
+
+.corner-header.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.corner-header.is-visible .brand-wordmark,
+.corner-header.is-visible .header-btn {
+  pointer-events: auto;
+}
+
+.brand-wordmark {
+  background: transparent;
+  border: none;
+  padding: 0.25rem 0.4rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink-light);
+  transition: color 180ms var(--ease-out), opacity 180ms var(--ease-out);
+}
+
+.brand-wordmark:hover {
+  opacity: 0.82;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  /* 为常驻右上角的语言分段切换器预留净空，避免重叠 */
+  margin-right: 6.9rem;
+}
+
+.header-btn {
+  min-block-size: 2.45rem;
+  padding: 0.56rem 1.08rem;
+  border-radius: 2px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.header-btn:active {
+  transform: scale(0.98);
+}
+
+.header-btn-primary {
+  background-color: var(--accent-brass);
+  color: #141a16;
+  border-color: var(--accent-brass);
+}
+
+.header-btn-primary:hover {
+  background-color: var(--accent-brass-hover);
+  border-color: var(--accent-brass-hover);
+}
+
+.header-btn-ghost {
+  background-color: rgba(17, 22, 19, 0.88);
+  color: var(--ink-light);
+  border-color: rgba(244, 239, 230, 0.48);
+}
+
+.header-btn-ghost:hover {
+  background-color: rgba(17, 22, 19, 0.96);
+  border-color: var(--ink-light);
+}
+
+/* 亮色幕（封面晨雾与画室石膏墙）自适应深炭墨字标以保证超高对比度 */
+.corner-header.is-dark-ink .brand-wordmark {
+  position: relative;
+  color: #121a15;
+  isolation: isolate;
+}
+
+.corner-header.is-dark-ink .brand-wordmark::before {
+  content: "";
+  position: absolute;
+  inset: -0.6rem -1.2rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(236, 231, 220, 0.72) 0%, rgba(236, 231, 220, 0) 100%);
+  pointer-events: none;
+}
+
+.corner-header.is-dark-ink .header-btn-ghost {
+  background-color: #1b2620;
+  color: var(--ink-light);
+  border-color: #1b2620;
+}
+
+.corner-header.is-dark-ink .header-btn-ghost:hover {
+  background-color: #27372f;
+  border-color: #27372f;
+}
+
+/* ==========================================================================
+   固定全屏舞台 + 共享 16:9 Overscan 容器
+   ========================================================================== */
+.scroll-track {
+  height: 1120vh;
+  width: 100%;
+  pointer-events: none;
+}
+
+.parallax-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+}
+
+/* 共享 16:9 覆盖画框（含约 8% overscan，确保 16:10 / 16:9 / 竖屏下前景与背景严密对齐且视差不露边） */
+.stage-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(108vw, calc(108dvh * 16 / 9));
+  height: max(108dvh, calc(108vw * 9 / 16));
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  contain: layout style paint;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+  transform-origin: center center;
+}
+
+.z-scene {
+  z-index: 1;
+}
+
+.z-mid {
+  z-index: 3;
+}
+
+.z-near {
+  z-index: 4;
+}
+
+/* 封面巨型 Z-夹心标题层：精准位于 z-scene(1) 与 z-mid(3) 之间 */
+.cover-title-plane {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: min(14.5%, 16dvh);
+  pointer-events: none;
+  text-align: center;
+}
+
+.cover-monument {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(4.8rem, min(14vw, 22.5dvh), 13rem);
+  font-weight: 900;
+  line-height: 0.96;
+  letter-spacing: 0.08em;
+  color: #121d16;
+  /* 微量向右视觉居中修正（抵消末字 letter-spacing） */
+  padding-left: 0.08em;
+}
+
+/* 副标题置于巨型主标题左下方清透晨雾天空区，完整避开右侧岩石上的红棕腊肠狗 */
+.cover-subtitle {
+  margin: clamp(0.85rem, 1.8dvh, 1.4rem) 0 0;
+  max-width: min(31vw, 21rem);
+  transform: translateX(-40%);
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, min(1.15vw, 2dvh), 1.08rem);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: #131e18;
+}
+
+/* 转场物理遮罩层 */
+.wipe-layer {
+  z-index: 50;
+  visibility: hidden;
+}
+
+/* 对称胡桃木双开门转场容器（固定覆盖视口，合拢时中缝零漏光） */
+.doors-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
+}
+
+.door-leaf {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 51.5%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.door-left {
+  left: 0;
+  object-position: right center;
+}
+
+.door-right {
+  right: 0;
+  object-position: left center;
+}
+
+/* ==========================================================================
+   视口级叙事文字层（独立于 overscan，紧贴真实视口安全阅读口袋）
+   ========================================================================== */
+.copy-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  pointer-events: none;
+}
+
+.story-beat {
+  position: absolute;
+  max-width: min(31rem, 44vw);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.story-beat.is-active {
+  pointer-events: auto;
+}
+
+.story-beat h2 {
+  margin: 0 0 clamp(0.65rem, 1.3dvh, 1.05rem);
+  font-family: var(--font-serif);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.story-beat p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.72;
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+
+/* 深色底图上的浅色文字与极柔和羽化背衬（淡出至透明，无任何矩形边线） */
+.beat-light {
+  color: var(--ink-light);
+}
+
+.beat-light p {
+  color: #e7e1d6;
+}
+
+/* 第二幕：左侧林间深暗松影口袋，加宽羽化暗晕保证极佳 WCAG 对比度 */
+.beat-left {
+  left: clamp(1.5rem, 6.2vw, 5.5rem);
+  top: clamp(5.2rem, 16dvh, 9.5rem);
+}
+
+.beat-left::before {
+  content: "";
+  position: absolute;
+  inset: -4.5rem -5rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(13, 20, 15, 0.72) 0%, rgba(13, 20, 15, 0.42) 55%, rgba(13, 20, 15, 0) 100%);
+  pointer-events: none;
+}
+
+/* 第三幕：右侧维多利亚深松石护墙板口袋 */
+.beat-right {
+  right: clamp(1.5rem, 6.2vw, 5.5rem);
+  top: clamp(5.5rem, 21dvh, 11.5rem);
+}
+
+.beat-right::before {
+  content: "";
+  position: absolute;
+  inset: -4rem -4.5rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(16, 26, 25, 0.45) 0%, rgba(16, 26, 25, 0) 100%);
+  pointer-events: none;
+}
+
+/* 第四幕：左侧明亮暖灰白石灰墙口袋，严格控制在画凳黑棕腊肠狗上方 */
+.beat-left-high {
+  left: clamp(1.5rem, 5.8vw, 5.2rem);
+  top: clamp(5.1rem, 15dvh, 8.2rem);
+  max-width: min(30rem, 42vw);
+}
+
+.beat-left-high::before {
+  content: "";
+  position: absolute;
+  inset: -4rem -4.5rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(232, 226, 214, 0.62) 0%, rgba(232, 226, 214, 0.28) 58%, rgba(232, 226, 214, 0) 100%);
+  pointer-events: none;
+}
+
+.beat-dark {
+  color: #111713;
+}
+
+.beat-dark p {
+  color: #17201b;
+}
+
+/* 第五幕终幕：居中定位于深胡桃木护墙板正中（完全位于书架与地毯双犬上方） */
+.beat-finale {
+  left: 50%;
+  top: clamp(4.8rem, 15.5dvh, 8.8rem);
+  transform: translateX(-50%);
+  max-width: min(44rem, 74vw);
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.beat-finale::before {
+  content: "";
+  position: absolute;
+  inset: -4.5rem -6rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(24, 17, 12, 0.72) 0%, rgba(24, 17, 12, 0.36) 62%, rgba(24, 17, 12, 0) 100%);
+  pointer-events: none;
+}
+
+.beat-finale p {
+  max-width: 38em;
+}
+
+.finale-actions {
+  margin-top: clamp(1rem, 2.2dvh, 1.55rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta-primary {
+  padding: 0.78rem 1.85rem;
+  border: 1px solid var(--accent-brass);
+  border-radius: 2px;
+  background-color: var(--accent-brass);
+  color: #141a16;
+  font-size: var(--text-body);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: background-color 180ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.cta-primary:hover {
+  background-color: var(--accent-brass-hover);
+}
+
+.cta-primary:active {
+  transform: scale(0.98);
+}
+
+/* 终幕八色腊肠狗快速色票入口（非装饰性，每枚均为真实交互控件） */
+.finale-swatch-bar {
+  margin-top: clamp(0.85rem, 1.8dvh, 1.3rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem 0.65rem;
+}
+
+.swatch-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.32rem 0.68rem;
+  border-radius: 2px;
+  border: 1px solid rgba(244, 239, 230, 0.28);
+  background-color: rgba(22, 16, 12, 0.72);
+  color: var(--ink-light);
+  font-size: var(--text-sm);
+  line-height: 1.25;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.swatch-trigger:hover {
+  border-color: var(--accent-brass);
+  background-color: rgba(34, 25, 19, 0.92);
+  transform: translateY(-1px);
+}
+
+.swatch-dot {
+  width: 0.68rem;
+  height: 0.68rem;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 239, 230, 0.55);
+  flex: none;
+}
+
+/* 极细底部进度丝线 */
+.progress-rail {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  z-index: 180;
+  background: rgba(244, 239, 230, 0.1);
+  pointer-events: none;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--accent-brass);
+  transform-origin: left center;
+}
+
+/* ==========================================================================
+   原生 <dialog> 展厅与编年史（严格遵循 modern-web-guidance dialog 规范）
+   ========================================================================== */
+.exhibition-dialog {
+  width: min(74rem, calc(100vw - 2rem));
+  max-width: 74rem;
+  max-height: calc(100dvh - 2.4rem);
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background-color: var(--surface-museum);
+  color: var(--ink-light);
+  overflow: auto;
+}
+
+/* 切勿无条件设置 dialog 的 display，必须限定在 [open] 态 */
+.exhibition-dialog[open] {
+  display: block;
+}
+
+/* 必须同时为 dialog:modal 与 dialog::backdrop 设置 overscroll-behavior: contain */
+.exhibition-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.exhibition-dialog::backdrop {
+  background-color: rgba(11, 15, 13, 0.8);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.chronicle-dialog {
+  width: min(56rem, calc(100vw - 2rem));
+  max-width: 56rem;
+}
+
+.dialog-shell {
+  padding: clamp(1.35rem, 3vw, 2.4rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dialog-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink-light);
+}
+
+.dialog-lead {
+  margin: 0.45rem 0 0;
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--ink-light-muted);
+}
+
+.dialog-close {
+  flex: none;
+  white-space: nowrap;
+  min-block-size: 2.45rem;
+  padding: 0.48rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background-color: transparent;
+  color: var(--ink-light);
+  font-size: var(--text-sm);
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.dialog-close:hover {
+  background-color: var(--surface-subtle);
+  border-color: var(--ink-light);
+}
+
+/* 单行水平可滚被毛筛选标签栏（遵循 modern-web-guidance tabs 规范） */
+.filter-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scroll-snap-type: inline proximity;
+  border-bottom: 1px solid var(--border-subtle);
+  scrollbar-width: none;
+}
+
+.filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  padding: 0.68rem 1.05rem;
+  background: transparent;
+  border: none;
+  font-size: var(--text-body);
+  font-weight: 500;
+  color: var(--ink-light-muted);
+  transition: color 160ms var(--ease-out);
+}
+
+.filter-tab:hover {
+  color: var(--ink-light);
+}
+
+/* 遵循 WCAG 1.4.1：使用伪元素 border-block-end 指示选中态，不单靠颜色区隔 */
+.filter-tab[aria-selected="true"] {
+  color: var(--ink-light);
+}
+
+.filter-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--accent-brass);
+}
+
+/* 主展台同位对比区 */
+.specimen-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(1.2rem, 2.5vw, 2.2rem);
+  align-items: center;
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.spotlight-media {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: #212e28;
+}
+
+.spotlight-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.spotlight-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.spotlight-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink-light);
+}
+
+.spotlight-meta {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--accent-brass);
+  font-weight: 500;
+}
+
+.spotlight-desc {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 1.7;
+  color: var(--ink-light-muted);
+}
+
+.specimen-specs {
+  margin: 0.25rem 0 0;
+  display: grid;
+  gap: 0.65rem;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.85rem;
+}
+
+.specimen-specs > div {
+  display: grid;
+  grid-template-columns: 6.8rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.specimen-specs dt {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-light);
+}
+
+.specimen-specs dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--ink-light-muted);
+}
+
+.palette-chips {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-top: 0.25rem;
+}
+
+.palette-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--text-sm);
+  color: var(--ink-light-muted);
+}
+
+.palette-swatch {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 239, 230, 0.35);
+}
+
+/* 八色展品全览网格 */
+.specimen-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.specimen-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  overflow: hidden;
+  transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.specimen-card:hover {
+  border-color: rgba(207, 150, 88, 0.75);
+  transform: translateY(-2px);
+}
+
+.specimen-card[aria-pressed="true"] {
+  border-color: var(--accent-brass);
+  background-color: var(--surface-subtle);
+}
+
+.specimen-thumb {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.specimen-card-body {
+  padding: 0.72rem 0.82rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.specimen-card-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink-light);
+}
+
+.specimen-card-sub {
+  font-size: var(--text-sm);
+  color: var(--ink-light-muted);
+}
+
+/* 六百年编年史列表 */
+.chronicle-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.chronicle-list li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.chronicle-list li:last-child {
+  border-bottom: none;
+}
+
+.chronicle-year {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-brass);
+}
+
+.chronicle-body h2 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  font-weight: 700;
+  color: var(--ink-light);
+}
+
+.chronicle-body p {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 1.68;
+  color: var(--ink-light-muted);
+}
+
+/* ==========================================================================
+   英文排版微调（<html lang="en"> 自动生效，兼顾拉丁字母比例与留白口袋）
+   ========================================================================== */
+:root[lang="en"] .brand-wordmark {
+  letter-spacing: 0.04em;
+}
+
+:root[lang="en"] .cover-monument {
+  font-size: clamp(3.15rem, min(10.6vw, 18dvh), 9.8rem);
+  letter-spacing: -0.015em;
+  padding-left: 0;
+}
+
+:root[lang="en"] .cover-subtitle {
+  max-width: min(32vw, 22rem);
+  transform: translateX(-39%);
+  letter-spacing: 0.005em;
+  line-height: 1.5;
+}
+
+:root[lang="en"] .story-beat h2 {
+  letter-spacing: -0.02em;
+  line-height: 1.16;
+}
+
+:root[lang="en"] .story-beat p {
+  line-height: 1.62;
+  max-width: 52ch;
+}
+
+:root[lang="en"] .chronicle-list li {
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+}
+
+/* ==========================================================================
+   响应式适配（短屏 1366x768 与手机竖屏 390x844）
+   ========================================================================== */
+@media (max-height: 800px) and (min-width: 900px) {
+  .cover-title-plane {
+    padding-top: min(12%, 13dvh);
+  }
+
+  .cover-subtitle {
+    transform: translateX(-34%);
+  }
+
+  :root[lang="en"] .cover-subtitle {
+    transform: translateX(-44%);
+  }
+
+  .beat-left {
+    top: clamp(4.6rem, 14dvh, 7.2rem);
+  }
+
+  .beat-right {
+    top: clamp(4.8rem, 16dvh, 8.2rem);
+  }
+
+  .beat-left-high {
+    top: clamp(4.5rem, 13.5dvh, 6.8rem);
+  }
+
+  .beat-finale {
+    top: clamp(4.4rem, 13dvh, 6.6rem);
+  }
+}
+
+@media (max-width: 960px) {
+  .specimen-spotlight {
+    grid-template-columns: 1fr;
+  }
+
+  .specimen-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .corner-header {
+    padding: 0.9rem 1rem;
+  }
+
+  .lang-switch-floating {
+    top: 0.9rem;
+    right: 1rem;
+  }
+
+  .lang-option {
+    min-inline-size: 2.35rem;
+    min-block-size: 2rem;
+    padding: 0.25rem 0.45rem;
+  }
+
+  .header-actions {
+    gap: 0.4rem;
+    margin-right: 5.5rem;
+  }
+
+  .header-btn {
+    min-block-size: 2.15rem;
+    padding: 0.42rem 0.68rem;
+  }
+
+  .cover-title-plane {
+    padding-top: 19dvh;
+    padding-inline: 1.25rem;
+  }
+
+  .cover-monument {
+    font-size: clamp(3.6rem, 17vw, 5.5rem);
+  }
+
+  :root[lang="en"] .cover-monument {
+    font-size: clamp(2.5rem, 12vw, 4.1rem);
+  }
+
+  .cover-subtitle,
+  :root[lang="en"] .cover-subtitle {
+    transform: none;
+    max-width: 84vw;
+    text-align: center;
+  }
+
+  .story-beat {
+    left: 1.25rem;
+    right: 1.25rem;
+    max-width: none;
+    transform: none;
+    text-align: left;
+  }
+
+  .beat-left,
+  .beat-right,
+  .beat-left-high {
+    top: 5.4rem;
+  }
+
+  .beat-finale {
+    left: 1.25rem;
+    right: 1.25rem;
+    top: 5rem;
+    width: auto;
+    align-items: flex-start;
+  }
+
+  .finale-actions,
+  .finale-swatch-bar {
+    justify-content: flex-start;
+  }
+
+  .finale-swatch-bar {
+    gap: 0.4rem;
+  }
+
+  .swatch-trigger {
+    padding: 0.28rem 0.56rem;
+  }
+
+  .chronicle-list li {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}
+
+/* 尊重系统减少动态效果偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .stage-loader,
+  .corner-header,
+  .header-btn,
+  .lang-option,
+  .cta-primary,
+  .swatch-trigger,
+  .specimen-card,
+  .spotlight-media img {
+    transition: none !important;
+  }
+}

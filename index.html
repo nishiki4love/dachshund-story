@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>追獾者 · 腊肠狗的六百年起源与毛色典藏展</title>
+  <meta name="description" content="以 4K 多层 2.5D 视差长卷回望腊肠狗从 15 世纪德意志密林到当代人类客厅的六百年陪伴史，并呈现八种代表性毛色与被毛博物典藏展。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 首屏 4K 图层加载遮罩：在 ?screenshot=1 下立即隐藏，首屏图就绪后淡出 -->
+  <div id="stage-loader" class="stage-loader" aria-live="polite">
+    <div class="loader-inner">
+      <p class="loader-title" data-i18n="brand.title">追獾者</p>
+      <div class="loader-bar" aria-hidden="true"><span class="loader-fill" id="loader-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- 常驻右上角极简分段语言切换器：采用原生 fieldset + radio + 显式 label，兼容首屏与全卷阅读 -->
+  <fieldset id="stage-lang-switch" class="lang-switch lang-switch-floating" data-lang-group="stage">
+    <legend class="visually-hidden" data-i18n="lang.legend">切换界面语言</legend>
+    <input type="radio" name="stage-lang" id="stage-lang-zh" value="zh-CN" checked>
+    <label class="lang-option" for="stage-lang-zh" lang="zh-CN">中文</label>
+    <input type="radio" name="stage-lang" id="stage-lang-en" value="en">
+    <label class="lang-option" for="stage-lang-en" lang="en">EN</label>
+  </fieldset>
+
+  <!-- 极简无条状角落顶栏：首屏 p=0 时完全隐藏并置为 inert，开始滚动后浮现 -->
+  <header id="corner-header" class="corner-header" inert>
+    <button type="button" id="brand-home" class="brand-wordmark" data-i18n="brand.title" data-i18n-aria-label="nav.backToTopAria" aria-label="返回顶部开篇封面">
+      追獾者
+    </button>
+    <div class="header-actions">
+      <button type="button" id="open-gallery-nav" class="header-btn header-btn-primary" data-i18n="nav.gallery">
+        八色毛色展
+      </button>
+      <button type="button" id="open-chronicle-nav" class="header-btn header-btn-ghost" data-i18n="nav.chronicle">
+        六百年编年
+      </button>
+    </div>
+  </header>
+
+  <!-- 固定全屏 2.5D 视差舞台：避免高滚动轨道上 position:sticky 的 HiDPI 裁剪问题 -->
+  <main id="parallax-stage" class="parallax-stage" data-i18n-aria-label="stage.ariaLabel" aria-label="腊肠狗历史 2.5D 视差叙事长卷">
+    <div id="stage-frame" class="stage-frame">
+
+      <!-- ================= 第一幕：开篇封面 · 巴伐利亚晨雾与低伏猎手 ================= -->
+      <section class="scene" id="scene-1" data-scene="1" data-i18n-aria-label="scenes.s1Aria" aria-label="开篇封面：巴伐利亚晨雾">
+        <img class="layer z-scene" id="s1-scene" src="assets/layers/s1-scene-3840.webp" data-i18n-alt="alts.s1Scene" alt="巴伐利亚清晨薄雾笼罩的针叶林山谷与远山" fetchpriority="high">
+
+        <!-- 巨型 Z-夹心封面主标题：夹在背景远山与前景岩石红棕腊肠狗之间 -->
+        <div class="cover-title-plane" id="cover-title-plane">
+          <h1 class="cover-monument" data-i18n="cover.title">追獾者</h1>
+          <p class="cover-subtitle" data-i18n="cover.subtitle">从十五世纪巴伐利亚密林到当代客厅，腊肠狗与人相伴的六百年</p>
+        </div>
+
+        <img class="layer z-mid" id="s1-mid" src="assets/layers/s1-mid-3840.webp" data-i18n-alt="alts.s1Mid" alt="站立在青苔花岗岩脊上的标准红棕短毛腊肠狗" fetchpriority="high">
+        <img class="layer z-near" id="s1-near" src="assets/layers/s1-near-3840.webp" data-i18n-alt="alts.s1Near" alt="近景湿润林间蕨草与云杉枝叶" fetchpriority="high">
+      </section>
+
+      <!-- ================= 转场一：全高冷杉树干横向穿行遮罩 ================= -->
+      <img class="layer wipe-layer" id="wipe-1" src="assets/layers/w1-trunk-3840.webp" alt="" aria-hidden="true">
+
+      <!-- ================= 第二幕：15 世纪德意志密林 · 专为地下洞穴而生的猎手 ================= -->
+      <section class="scene" id="scene-2" data-scene="2" data-i18n-aria-label="scenes.s2Aria" aria-label="十五世纪德意志密林起源">
+        <img class="layer z-scene" id="s2-scene" src="assets/layers/s2-scene-3840.webp" data-i18n-alt="alts.s2Scene" alt="秋日德意志密林中长满青苔树根的天然獾洞">
+        <img class="layer z-mid" id="s2-mid" src="assets/layers/s2-mid-3840.webp" data-i18n-alt="alts.s2Mid" alt="站在林间落叶坡上警惕凝望獾洞的黑棕四眼腊肠狗">
+        <img class="layer z-near" id="s2-near" src="assets/layers/s2-near-3840.webp" data-i18n-alt="alts.s2Near" alt="近景秋日铜色橡树枝叶">
+      </section>
+
+      <!-- ================= 转场二：对称胡桃木沙龙双开门 ================= -->
+      <div class="doors-wipe" id="wipe-2" aria-hidden="true">
+        <img class="door-leaf door-left" id="wipe-2-left" src="assets/layers/w2-leaf-left.webp" alt="">
+        <img class="door-leaf door-right" id="wipe-2-right" src="assets/layers/w2-leaf-right.webp" alt="">
+      </div>
+
+      <!-- ================= 第三幕：19 世纪欧洲宫廷沙龙 · 从泥土洞穴到天鹅绒软垫 ================= -->
+      <section class="scene" id="scene-3" data-scene="3" data-i18n-aria-label="scenes.s3Aria" aria-label="十九世纪欧洲宫廷沙龙">
+        <img class="layer z-scene" id="s3-scene" src="assets/layers/s3-scene-3840.webp" data-i18n-alt="alts.s3Scene" alt="深松石绿护墙板与大理石壁炉构成的十九世纪欧洲宫廷沙龙">
+        <img class="layer z-mid" id="s3-mid" src="assets/layers/s3-mid-3840.webp" data-i18n-alt="alts.s3Mid" alt="优雅伏卧在雕花酒红天鹅绒脚凳上的奶油金长毛腊肠狗">
+        <img class="layer z-near" id="s3-near" src="assets/layers/s3-near-3840.webp" data-i18n-alt="alts.s3Near" alt="近景深墨绿丝绒窗帘与古铜挂穗">
+      </section>
+
+      <!-- ================= 转场三：画室松木画案纵向推镜遮罩 ================= -->
+      <img class="layer wipe-layer" id="wipe-3" src="assets/layers/w3-desk-3840.webp" alt="" aria-hidden="true">
+
+      <!-- ================= 第四幕：20 世纪南法艺术画室 · 毕加索与现代波普缪斯 ================= -->
+      <section class="scene" id="scene-4" data-scene="4" data-i18n-aria-label="scenes.s4Aria" aria-label="二十世纪艺术画室与文化符号">
+        <img class="layer z-scene" id="s4-scene" src="assets/layers/s4-scene-3840.webp" data-i18n-alt="alts.s4Scene" alt="阳光通透的南法艺术画室与画架陶器">
+        <img class="layer z-mid" id="s4-mid" src="assets/layers/s4-mid-3840.webp" data-i18n-alt="alts.s4Mid" alt="端坐在亚麻画布与松木画凳上的黑棕腊肠狗">
+        <img class="layer z-near" id="s4-near" src="assets/layers/s4-near-3840.webp" data-i18n-alt="alts.s4Near" alt="近景陶罐画笔、橄榄枝与调色盘">
+      </section>
+
+      <!-- ================= 转场四：胡桃木窗棂木柱横向穿行遮罩 ================= -->
+      <img class="layer wipe-layer" id="wipe-4" src="assets/layers/w4-pillar-3840.webp" alt="" aria-hidden="true">
+
+      <!-- ================= 第五幕：当代窗畔与漫长陪伴 · 终幕与毛色典藏展入口 ================= -->
+      <section class="scene" id="scene-5" data-scene="5" data-i18n-aria-label="scenes.s5Aria" aria-label="当代客厅与八色腊肠狗典藏展">
+        <img class="layer z-scene" id="s5-scene" src="assets/layers/s5-scene-3840.webp" data-i18n-alt="alts.s5Scene" alt="午后金色阳光斜照的胡桃木墙板客厅与编织羊毛地毯">
+        <img class="layer z-mid" id="s5-mid" src="assets/layers/s5-mid-3840.webp" data-i18n-alt="alts.s5Mid" alt="肩并肩蜷卧在森林绿针织毯上的银灰陨石花斑与野猪刚毛腊肠狗">
+        <img class="layer z-near" id="s5-near" src="assets/layers/s5-near-3840.webp" data-i18n-alt="alts.s5Near" alt="近景室内龟背竹深绿叶片与暖色黄铜灯罩">
+      </section>
+
+    </div>
+
+    <!-- ================= 视口级叙事文字层：严格贴合各幕冷静留白区 ================= -->
+    <div class="copy-layer" id="copy-layer">
+
+      <!-- 第二幕文案：置于左侧深松林暗影区 -->
+      <article class="story-beat beat-left beat-light" id="beat-2" aria-hidden="true">
+        <h2 data-i18n="beats.b2Title">天生为地下洞穴塑形的猎手</h2>
+        <p data-i18n="beats.b2Body">德语 Dachshund 直译便是“獾犬”。早在十五世纪的德意志密林中，猎人培育出它低伏修长的身躯、宽厚如桨的前爪与松弛耐磨的皮肤，好让它能独自钻入幽暗獾洞，以洪亮吠声向地面传回方位。</p>
+      </article>
+
+      <!-- 第三幕文案：置于右侧深松石绿护墙板暗区 -->
+      <article class="story-beat beat-right beat-light" id="beat-3" aria-hidden="true">
+        <h2 data-i18n="beats.b3Title">从林间猎手到宫廷挚友</h2>
+        <p data-i18n="beats.b3Body">十九世纪中叶，维多利亚女王与阿尔伯特亲王将腊肠狗带入温莎宫廷，使它从冷峻猎场走进欧洲客厅。德国育种俱乐部随后确立了短毛、长毛与刚毛三种经典被毛，沉稳忠实的伴侣气质由此传遍世界。</p>
+      </article>
+
+      <!-- 第四幕文案：置于左侧洁净明亮暖白石膏墙，采用深炭黑墨字 -->
+      <article class="story-beat beat-left-high beat-dark" id="beat-4" aria-hidden="true">
+        <h2 data-i18n="beats.b4Title">画室里的缪斯与现代剪影</h2>
+        <p data-i18n="beats.b4Body">一九五七年，小腊肠狗 Lump 闯入毕加索的南法庄园，成为他重构《宫娥》系列时唯一能随意跃上餐桌的座上宾。从毕加索的单线素描到安迪·沃霍尔的爱犬 Archie，这抹低长身影成了二十世纪艺术与设计中最具辨识度的符号。</p>
+      </article>
+
+      <!-- 第五幕终幕文案：居中定位于深胡桃木护墙板正中，引导进入八色毛色典藏展 -->
+      <article class="story-beat beat-finale beat-light" id="beat-5" aria-hidden="true">
+        <h2 data-i18n="beats.b5Title">六百年后，依旧钻进人类最暖的角落</h2>
+        <p data-i18n="beats.b5Body">当年用来探入地下洞穴的勇敢与好奇，如今化作钻进毛毯与臂弯的温柔依赖。点击下方走进八色腊肠狗博物典藏展，细看短毛、长毛、刚毛与稀有稀释基因交织出的完整毛色光谱。</p>
+        <div class="finale-actions">
+          <button type="button" id="open-gallery-finale" class="cta-primary" data-i18n="beats.b5Cta">进入八色腊肠狗典藏展</button>
+        </div>
+        <!-- 交互式八色快速预览色票条：点击任意色票直接打开对应毛色的展台详情 -->
+        <div class="finale-swatch-bar" data-i18n-aria-label="beats.swatchBarAria" aria-label="八种代表性腊肠狗毛色快速入口">
+          <button type="button" class="swatch-trigger" data-coat="red"><span class="swatch-dot" style="background:#9e4722"></span><span class="swatch-label" data-i18n="swatches.red">经典红棕</span></button>
+          <button type="button" class="swatch-trigger" data-coat="black-tan"><span class="swatch-dot" style="background:#242120"></span><span class="swatch-label" data-i18n="swatches.black-tan">黑棕四眼</span></button>
+          <button type="button" class="swatch-trigger" data-coat="chocolate"><span class="swatch-dot" style="background:#563526"></span><span class="swatch-label" data-i18n="swatches.chocolate">巧克力棕</span></button>
+          <button type="button" class="swatch-trigger" data-coat="cream"><span class="swatch-dot" style="background:#d9bc8c"></span><span class="swatch-label" data-i18n="swatches.cream">奶油长毛</span></button>
+          <button type="button" class="swatch-trigger" data-coat="dapple"><span class="swatch-dot" style="background:#6c7276"></span><span class="swatch-label" data-i18n="swatches.dapple">银灰陨石</span></button>
+          <button type="button" class="swatch-trigger" data-coat="isabella"><span class="swatch-dot" style="background:#8f7e70"></span><span class="swatch-label" data-i18n="swatches.isabella">伊莎贝拉</span></button>
+          <button type="button" class="swatch-trigger" data-coat="wildboar"><span class="swatch-dot" style="background:#594d3f"></span><span class="swatch-label" data-i18n="swatches.wildboar">野猪刚毛</span></button>
+          <button type="button" class="swatch-trigger" data-coat="piebald"><span class="swatch-dot" style="background:#ddd8cf"></span><span class="swatch-label" data-i18n="swatches.piebald">红白派斑</span></button>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- 极细滚动进度丝线：仅作视觉方位反馈，零文字噪音 -->
+    <div class="progress-rail" aria-hidden="true">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+  </main>
+
+  <!-- 实际驱动窗口滚动的空白高度轨道 -->
+  <div id="scroll-track" class="scroll-track" aria-hidden="true"></div>
+
+  <!-- ================= 原生 <dialog> 一：八色腊肠狗毛色与被毛博物典藏展 ================= -->
+  <dialog id="gallery-dialog" class="exhibition-dialog" closedby="any" aria-labelledby="gallery-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <h1 id="gallery-dialog-title" class="dialog-title" data-i18n="gallery.title">腊肠狗全毛色与被毛博物典藏展</h1>
+          <p class="dialog-lead" data-i18n="gallery.lead">同一展台与侧光之下，并置呈现八种极具代表性的毛色、花纹基因与三种经典被毛质感。</p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="dialog-close" autofocus data-i18n="common.close" data-i18n-aria-label="gallery.closeAria" aria-label="关闭典藏展">关闭</button>
+        </form>
+      </div>
+
+      <!-- 遵循 modern-web-guidance tabs 规范的单行被毛筛选标签栏 -->
+      <div class="filter-bar" role="tablist" data-i18n-aria-label="gallery.filterAria" aria-label="按被毛与花纹筛选腊肠狗">
+        <button type="button" role="tab" class="filter-tab" data-filter="all" aria-selected="true" tabindex="0" data-i18n="gallery.filters.all">全部八色</button>
+        <button type="button" role="tab" class="filter-tab" data-filter="smooth" aria-selected="false" tabindex="-1" data-i18n="gallery.filters.smooth">短毛 Smooth</button>
+        <button type="button" role="tab" class="filter-tab" data-filter="longhaired" aria-selected="false" tabindex="-1" data-i18n="gallery.filters.longhaired">长毛 Longhaired</button>
+        <button type="button" role="tab" class="filter-tab" data-filter="wirehaired" aria-selected="false" tabindex="-1" data-i18n="gallery.filters.wirehaired">刚毛 Wirehaired</button>
+        <button type="button" role="tab" class="filter-tab" data-filter="patterned" aria-selected="false" tabindex="-1" data-i18n="gallery.filters.patterned">陨石与派斑花纹</button>
+      </div>
+
+      <!-- 主展台同位对比区：点击下方任意缩略图即可在同一胡桃木展台无缝切换对比 -->
+      <section class="specimen-spotlight" data-i18n-aria-label="gallery.spotlightAria" aria-label="当前聚焦展品">
+        <div class="spotlight-media">
+          <img id="spotlight-img" src="assets/gallery/coat-red.webp" alt="经典红棕短毛腊肠狗博物肖像">
+        </div>
+        <div class="spotlight-info">
+          <h2 id="spotlight-name" class="spotlight-name">经典红棕 · Classic Red</h2>
+          <p id="spotlight-meta" class="spotlight-meta">短毛 Smooth · 显性红棕单色 · 腊肠狗最具代表性的经典毛色</p>
+          <p id="spotlight-desc" class="spotlight-desc"></p>
+          <dl class="specimen-specs">
+            <div>
+              <dt data-i18n="gallery.labels.gene">遗传位点</dt>
+              <dd id="spotlight-gene"></dd>
+            </div>
+            <div>
+              <dt data-i18n="gallery.labels.history">历史角色</dt>
+              <dd id="spotlight-history"></dd>
+            </div>
+            <div>
+              <dt data-i18n="gallery.labels.care">被毛护理</dt>
+              <dd id="spotlight-care"></dd>
+            </div>
+          </dl>
+          <div class="palette-chips" id="spotlight-palette" data-i18n-aria-label="gallery.paletteAria" aria-label="毛色色谱"></div>
+        </div>
+      </section>
+
+      <!-- 八色展品全览网格 -->
+      <section class="specimen-grid" id="specimen-grid" data-i18n-aria-label="gallery.gridAria" aria-label="全部毛色展品列表"></section>
+    </div>
+  </dialog>
+
+  <!-- ================= 原生 <dialog> 二：腊肠狗六百年陪伴编年史 ================= -->
+  <dialog id="chronicle-dialog" class="exhibition-dialog chronicle-dialog" closedby="any" aria-labelledby="chronicle-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <h1 id="chronicle-dialog-title" class="dialog-title" data-i18n="chronicle.title">六百年人与腊肠狗编年史</h1>
+          <p class="dialog-lead" data-i18n="chronicle.lead">从德国文献中的低腿猎獾犬，到跨越大西洋与现代艺术史的长伴伙伴。</p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="dialog-close" autofocus data-i18n="common.close" data-i18n-aria-label="chronicle.closeAria" aria-label="关闭编年史">关闭</button>
+        </form>
+      </div>
+
+      <ol class="chronicle-list" id="chronicle-list"></ol>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# 临时生图素材、未引用中间导出与质检截图（避免将数百 MB 中间文件推送到仓库）
+work/
+qa-captures/
+assets/layers/w2-doors-3840.webp
+assets/layers/w2-door-left-3840.webp
+assets/layers/w2-door-right-3840.webp
+
+# 系统与编辑器临时文件
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
